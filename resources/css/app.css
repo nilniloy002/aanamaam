@@ -1,0 +1,97 @@
+@import 'tailwindcss';
+
+[x-cloak] { display: none !important; }
+
+.contact-shell { padding: 220px 0 128px; background: var(--cream); }
+.contact-grid { display: grid; grid-template-columns: .84fr 1.16fr; gap: 120px; align-items: start; }
+.contact-form { padding: 42px; background: #fff; border: 1px solid var(--line); }
+.contact-form label { display: grid; gap: 8px; margin-bottom: 22px; color: var(--navy); font-weight: 700; }
+.contact-form input, .contact-form textarea { width: 100%; border: 1px solid var(--line); padding: 13px 14px; color: var(--text); font: inherit; }
+.contact-form textarea { min-height: 160px; resize: vertical; }
+.contact-form .error { color: #b42318; font-size: .875rem; }
+.status-message { padding: 14px 16px; margin-bottom: 22px; background: #e7f7e8; color: var(--navy); }
+.page-hero-image { position: absolute; inset: 0; z-index: 0; background-size: cover; background-position: center; opacity: .18; }
+.page-hero { position: relative; overflow: hidden; }
+.page-hero .container { position: relative; z-index: 1; }
+.gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+.gallery-card { background: #fff; border: 1px solid var(--line); overflow: hidden; }
+.gallery-card img { width: 100%; aspect-ratio: 4/3; display: block; object-fit: cover; }
+.gallery-card div { padding: 22px; }
+.hero-rich-copy p { margin: 0 0 1rem; }
+.hero-rich-copy p:last-child { margin-bottom: 0; }
+.body-copy p { margin: 0 0 1.25rem; }
+.body-copy p:last-child { margin-bottom: 0; }
+.home-intro[style*="--cms-hero-image"] { background-image: linear-gradient(90deg, rgba(250, 247, 241, .98) 0%, rgba(250, 247, 241, .87) 41%, rgba(250, 247, 241, .15) 72%), var(--cms-hero-image) !important; }
+
+/* Homepage artwork collage: editorial motion that keeps the message readable. */
+.home-intro { isolation: isolate; }
+.home-intro-copy { position: relative; z-index: 3; }
+.hero-art-collage { position: absolute; z-index: 2; right: clamp(2rem, 7vw, 9rem); top: 10.5rem; width: min(38vw, 620px); height: 610px; pointer-events: none; }
+.hero-art-card { position: absolute; margin: 0; overflow: hidden; border: 10px solid rgba(252, 248, 241, .9); background: #fff; box-shadow: 0 26px 65px rgba(0, 39, 66, .24); transform-origin: center; }
+.hero-art-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hero-art-card--1 { width: 56%; height: 55%; right: 3%; top: 2%; transform: rotate(7deg); animation: artworkFloatOne 9s ease-in-out infinite; }
+.hero-art-card--2 { width: 48%; height: 43%; left: 2%; bottom: 6%; transform: rotate(-8deg); animation: artworkFloatTwo 11s ease-in-out infinite; }
+.hero-art-card--3 { width: 42%; height: 37%; right: 8%; bottom: 0; transform: rotate(3deg); animation: artworkFloatThree 10s ease-in-out infinite; }
+@keyframes artworkFloatOne { 0%, 100% { transform: rotate(7deg) translateY(0); } 50% { transform: rotate(9deg) translateY(-15px); } }
+@keyframes artworkFloatTwo { 0%, 100% { transform: rotate(-8deg) translateY(0); } 50% { transform: rotate(-5deg) translateY(12px); } }
+@keyframes artworkFloatThree { 0%, 100% { transform: rotate(3deg) translateY(0); } 50% { transform: rotate(0deg) translateY(-12px); } }
+
+/* Three-column masonry gallery for original artwork. */
+.masonry-grid { column-count: 3; column-gap: 24px; margin-top: 52px; }
+.masonry-card { break-inside: avoid; margin: 0 0 24px; overflow: hidden; border: 1px solid var(--line); background: #fff; box-shadow: 0 12px 32px rgba(0, 46, 86, .08); transition: transform .25s ease, box-shadow .25s ease; }
+.masonry-card:hover { transform: translateY(-6px); box-shadow: 0 22px 42px rgba(0, 46, 86, .16); }
+.masonry-card img { display: block; width: 100%; height: auto; }
+.masonry-card div { padding: 22px; }
+.masonry-card h2 { margin: 8px 0 12px; font-size: clamp(1.75rem, 2.3vw, 2.4rem); }
+.masonry-card p, .masonry-card .artwork-description { margin: 0; color: #42627f; font-size: .95rem; line-height: 1.65; }
+.artwork-lightbox-trigger { position: relative; display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; overflow: hidden; }
+.artwork-lightbox-trigger img { transition: transform .35s ease; }
+.artwork-lightbox-trigger:hover img, .artwork-lightbox-trigger:focus-visible img { transform: scale(1.035); }
+.artwork-lightbox-trigger:focus-visible { outline: 3px solid var(--coral); outline-offset: -3px; }
+.artwork-zoom-hint { position: absolute; right: 14px; bottom: 14px; padding: 7px 10px; background: rgba(0, 46, 86, .9); color: #fff; font-size: .7rem; font-weight: 800; letter-spacing: .07em; opacity: 0; text-transform: uppercase; transform: translateY(6px); transition: opacity .2s ease, transform .2s ease; }
+.artwork-lightbox-trigger:hover .artwork-zoom-hint, .artwork-lightbox-trigger:focus-visible .artwork-zoom-hint { opacity: 1; transform: translateY(0); }
+.artwork-lightbox { width: min(92vw, 1100px); max-width: 1100px; max-height: 92vh; margin: auto; padding: 0; border: 0; background: transparent; color: var(--text); }
+.artwork-lightbox::backdrop { background: rgba(0, 25, 45, .82); backdrop-filter: blur(5px); }
+.artwork-lightbox-frame { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, .38fr); max-height: 92vh; overflow: auto; background: var(--cream); box-shadow: 0 24px 80px rgba(0, 0, 0, .45); }
+.artwork-lightbox-frame > img { display: block; width: 100%; max-height: 92vh; object-fit: contain; background: #071d2e; }
+.artwork-lightbox-caption { align-self: center; padding: clamp(1.5rem, 4vw, 3.5rem); }
+.artwork-lightbox-caption h2 { margin: .55rem 0 1rem; font-size: clamp(2.25rem, 4vw, 4rem); }
+.artwork-lightbox-caption p:last-child { margin: 0; color: #42627f; line-height: 1.7; }
+.artwork-lightbox-close { position: absolute; z-index: 2; top: 12px; right: 12px; display: grid; width: 42px; height: 42px; place-items: center; border: 0; border-radius: 50%; background: rgba(0, 46, 86, .92); color: #fff; cursor: pointer; font-size: 1.9rem; line-height: 1; }
+.artwork-lightbox-close:hover, .artwork-lightbox-close:focus-visible { background: var(--coral); }
+
+@media (max-width: 1100px) {
+  .hero-art-collage { right: 2rem; width: 43vw; opacity: .86; }
+}
+
+@media (max-width: 960px) {
+  .contact-shell { padding: 150px 0 88px; }
+  .contact-grid, .gallery-grid { grid-template-columns: 1fr; gap: 32px; }
+  .contact-form { padding: 25px; }
+  .hero-art-collage { display: none; }
+  .masonry-grid { column-count: 2; column-gap: 16px; margin-top: 36px; }
+  .masonry-card { margin-bottom: 16px; }
+}
+
+@media (max-width: 560px) {
+  .masonry-grid { column-count: 1; }
+  .artwork-lightbox-frame { display: block; max-height: 92vh; }
+  .artwork-lightbox-frame > img { max-height: 67vh; }
+  .artwork-lightbox-caption { padding: 1.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-art-card { animation: none; }
+  .masonry-card, .artwork-lightbox-trigger img, .artwork-zoom-hint { transition: none; }
+}
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source "../**/*.blade.php";
+@source "../**/*.js";
+@source "../**/*.vue";
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}

@@ -1,0 +1,1 @@
+<section class="contact-band"><div class="container"><div><p class="eyebrow">A conversation begins here</p><h2 class="display mt-8">There’s room for your story.</h2><p>For professional inquiries, reach out to Anowara.</p></div><a class="btn-primary" href="{{ route('contact') }}">Get in touch <i data-lucide="arrow-right"></i></a></div></section>
