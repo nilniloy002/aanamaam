@@ -51,6 +51,9 @@ class SiteContentSeeder extends Seeder
         foreach ([
             ['group' => 'general', 'key' => 'site_name', 'value' => 'Aana Creative Therapy', 'type' => 'text'],
             ['group' => 'general', 'key' => 'default_seo_description', 'value' => 'Art therapy, mental health, and neurodiversity-affirming support.', 'type' => 'textarea'],
+            ['group' => 'seo', 'key' => 'default_og_title', 'value' => 'Aana Creative Therapy | Art Therapy, Mental Health & Neurodiversity', 'type' => 'text'],
+            ['group' => 'seo', 'key' => 'default_og_description', 'value' => 'A creative, person-centered space for art therapy, mental health, and neurodiversity-affirming support.', 'type' => 'textarea'],
+            ['group' => 'seo', 'key' => 'default_social_image', 'value' => 'hero-art.jpg', 'type' => 'image'],
             ['group' => 'contact', 'key' => 'contact_email', 'value' => 'aaa10544@nyu.edu', 'type' => 'email'],
             ['group' => 'contact', 'key' => 'contact_phone', 'value' => '+1 (347) 259-0233', 'type' => 'text'],
             ['group' => 'contact', 'key' => 'contact_address', 'value' => 'Bellerose, New York', 'type' => 'text'],

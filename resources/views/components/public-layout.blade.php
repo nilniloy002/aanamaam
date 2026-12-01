@@ -3,12 +3,24 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    @php($metaTitle = ($page->seo_title ?? null) ?: ($title ?? ($page->title ?? ($siteSettings['site_name'] ?? 'Aana Creative Therapy'))))
-    @php($metaDescription = ($page->seo_description ?? null) ?: ($siteSettings['default_seo_description'] ?? 'Art therapy, mental health, and neurodiversity-affirming support.'))
+    @php($siteName = $siteSettings['site_name'] ?? 'Aana Creative Therapy')
+    @php($metaTitle = ($page->seo_title ?? null) ?: ($siteSettings['default_og_title'] ?? null) ?: ($title ?? ($page->title ?? $siteName)))
+    @php($metaDescription = ($page->seo_description ?? null) ?: ($siteSettings['default_og_description'] ?? null) ?: ($siteSettings['default_seo_description'] ?? 'Art therapy, mental health, and neurodiversity-affirming support.'))
+    @php($socialImage = ($page->social_image_url ?? null) ?: \App\Models\SiteSetting::assetUrl($siteSettings['default_social_image'] ?? null, 'hero-art.jpg'))
+    @php($canonicalUrl = url()->current())
     <meta name="description" content="{{ $metaDescription }}">
+    <link rel="canonical" href="{{ $canonicalUrl }}">
     <meta property="og:title" content="{{ $metaTitle }}">
     <meta property="og:description" content="{{ $metaDescription }}">
-    @if($page->social_image_url ?? null)<meta property="og:image" content="{{ $page->social_image_url }}">@endif
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ $siteName }}">
+    <meta property="og:url" content="{{ $canonicalUrl }}">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="{{ $socialImage }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ $metaTitle }}">
+    <meta name="twitter:description" content="{{ $metaDescription }}">
+    <meta name="twitter:image" content="{{ $socialImage }}">
     <title>{{ $metaTitle }}</title>
     @if($favicon = \App\Models\SiteSetting::assetUrl($siteSettings['favicon'] ?? null))
         <link rel="icon" href="{{ $favicon }}">

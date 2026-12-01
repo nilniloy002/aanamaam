@@ -7,6 +7,7 @@ use App\Models\SiteSetting;
 use BackedEnum;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
 use Filament\Notifications\Notification;
@@ -52,6 +53,11 @@ class ManageSiteSettings extends Page implements HasForms
             'facebook_url' => $settings['facebook_url'] ?? null,
             'linkedin_url' => $settings['linkedin_url'] ?? null,
             'youtube_url' => $settings['youtube_url'] ?? null,
+            'show_artwork_title' => filter_var($settings['show_artwork_title'] ?? false, FILTER_VALIDATE_BOOL),
+            'show_artwork_description' => filter_var($settings['show_artwork_description'] ?? false, FILTER_VALIDATE_BOOL),
+            'default_og_title' => $settings['default_og_title'] ?? 'Aana Creative Therapy',
+            'default_og_description' => $settings['default_og_description'] ?? 'Art therapy, mental health, and neurodiversity-affirming support.',
+            'default_social_image' => $settings['default_social_image'] ?? 'hero-art.jpg',
             'default_seo_description' => $settings['default_seo_description'] ?? null,
             'google_analytics_id' => $settings['google_analytics_id'] ?? null,
             'google_tag_manager_id' => $settings['google_tag_manager_id'] ?? null,
@@ -77,7 +83,9 @@ class ManageSiteSettings extends Page implements HasForms
                     ->description('Shown in the footer and contact page.')
                     ->schema([
                         TextInput::make('contact_email')->email(),
-                        TextInput::make('contact_phone')->tel(),
+                        TextInput::make('contact_phone')
+                            ->inputMode('tel')
+                            ->helperText('You may use spaces, brackets, hyphens, and an international + prefix.'),
                         Textarea::make('contact_address')->rows(3)->columnSpanFull(),
                     ])->columns(2),
                 Section::make('Social media')
@@ -88,10 +96,25 @@ class ManageSiteSettings extends Page implements HasForms
                         TextInput::make('linkedin_url')->url()->prefix('LinkedIn'),
                         TextInput::make('youtube_url')->url()->prefix('YouTube'),
                     ])->columns(2),
+                Section::make('Artwork gallery display')
+                    ->description('Choose the information displayed below each artwork on the public My Art page.')
+                    ->schema([
+                        Toggle::make('show_artwork_title')
+                            ->label('Show artwork titles')
+                            ->helperText('Disabled by default for a clean image-only gallery.')
+                            ->default(false),
+                        Toggle::make('show_artwork_description')
+                            ->label('Show artwork descriptions')
+                            ->helperText('Enable only when you want text beneath the artwork.')
+                            ->default(false),
+                    ])->columns(2),
                 Section::make('Search & sharing')
-                    ->description('Used as the website default when a page does not have its own SEO description.')
+                    ->description('Default search and share preview information. Individual pages can override these values in their SEO & sharing tab.')
                     ->schema([
                         Textarea::make('default_seo_description')->rows(4)->maxLength(160)->columnSpanFull(),
+                        TextInput::make('default_og_title')->label('Default share title')->maxLength(60),
+                        Textarea::make('default_og_description')->label('Default share description')->rows(3)->maxLength(160),
+                        MediaUpload::make('default_social_image')->label('Default share image')->directory('social')->helperText('Recommended: 1200 × 630 pixels. This image is used when a page has no custom share image.')->columnSpanFull(),
                     ]),
                 Section::make('Analytics & integrations')
                     ->description('Optional integrations. Leave a field empty to keep its tracking script disabled.')
@@ -128,7 +151,8 @@ class ManageSiteSettings extends Page implements HasForms
             'site_name' => ['general', 'text'], 'tagline' => ['general', 'text'], 'brand_logo' => ['general', 'image'], 'favicon' => ['general', 'image'],
             'contact_email' => ['contact', 'email'], 'contact_phone' => ['contact', 'text'], 'contact_address' => ['contact', 'textarea'],
             'instagram_url' => ['social', 'url'], 'facebook_url' => ['social', 'url'], 'linkedin_url' => ['social', 'url'], 'youtube_url' => ['social', 'url'],
-            'default_seo_description' => ['seo', 'textarea'],
+            'show_artwork_title' => ['display', 'boolean'], 'show_artwork_description' => ['display', 'boolean'],
+            'default_seo_description' => ['seo', 'textarea'], 'default_og_title' => ['seo', 'text'], 'default_og_description' => ['seo', 'textarea'], 'default_social_image' => ['seo', 'image'],
             'google_analytics_id' => ['tracking', 'text'], 'google_tag_manager_id' => ['tracking', 'text'], 'meta_pixel_id' => ['tracking', 'text'], 'custom_head_code' => ['tracking', 'html'],
         ];
     }

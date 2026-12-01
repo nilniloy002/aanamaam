@@ -35,8 +35,8 @@ document.addEventListener('DOMContentLoaded',()=>{
     document.querySelectorAll('[data-artwork-lightbox]').forEach(trigger=>trigger.addEventListener('click',()=>{
       lightboxImage.src=trigger.dataset.image||'';
       lightboxImage.alt=trigger.querySelector('img')?.alt||trigger.dataset.title||'Artwork preview';
-      lightboxTitle.textContent=trigger.dataset.title||'Artwork preview';
-      lightboxDescription.textContent=trigger.dataset.description||'';
+      if(lightboxTitle)lightboxTitle.textContent=trigger.dataset.title||'Artwork preview';
+      if(lightboxDescription)lightboxDescription.textContent=trigger.dataset.description||'';
       artworkDialog.showModal();
     }));
     artworkDialog.querySelector('[data-artwork-lightbox-close]')?.addEventListener('click',closeLightbox);
