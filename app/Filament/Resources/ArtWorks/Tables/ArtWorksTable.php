@@ -22,7 +22,12 @@ class ArtWorksTable
                     ->searchable(),
                 TextColumn::make('slug')
                     ->searchable(),
-                ImageColumn::make('image_path'),
+                ImageColumn::make('image_path')
+                    ->label('Artwork')
+                    ->disk('public')
+                    ->width(104)
+                    ->height(76)
+                    ->extraImgAttributes(['class' => 'rounded-md object-cover']),
                 TextColumn::make('alt_text')
                     ->searchable(),
                 TextColumn::make('category')
